@@ -1,23 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from 'react';
+import Navbar from './components/Navbar';
+import TextForm from './components/TextForm';
 
 function App() {
+  const [mode, setMode] = useState('light');
+
+  const toggleMode = () => {
+    if (mode === 'light') {
+      setMode('dark');
+    } else {
+      setMode('light');
+    }
+  };
+
+  useEffect(() => {
+    document.title = mode === 'dark'
+      ? 'TextUtils - Dark Mode'
+      : 'TextUtils - Light Mode';
+  }, [mode]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div
+      style={{
+        backgroundColor: mode === 'dark' ? '#212529' : 'white',
+        color: mode === 'dark' ? 'white' : 'black',
+        minHeight: '100vh'
+      }}
+    >
+      <Navbar />
+      <h1 className='mt-4 mx-5'>Enter the Text to Analyze !</h1>
+      <TextForm mode={mode} />
+
+      <div className="mx-5 my-3">
+        <button className="btn btn-primary" onClick={toggleMode}>
+          {mode === 'light' ? 'Enable Dark Mode' : 'Enable Light Mode'}
+        </button>
+      </div>
     </div>
   );
 }
